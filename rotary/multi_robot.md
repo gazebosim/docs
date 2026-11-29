@@ -109,4 +109,8 @@ ros2 topic pub -r 10 /robot1/cmd_vel geometry_msgs/msg/Twist \
 After discovery, `robot1` should drive forward while the other robots remain still.
 
 > **NOTE:** Automated bridging requires compatible endpoints with identifiable message types to be discovered on both ROS 2 and Gazebo.
-> CLI tools such as `ros2 topic echo` and `gz topic -e` may not provide sufficiently specific type information when used as endpoints, so they may not trigger automated bridging as expected.
+> CLI tools such as `ros2 topic echo` and `gz topic -e` may not work as expected when used as endpoints to trigger automated bridging.
+> - `ros2 topic echo` requires an explicitly specified message type if no ROS publisher exists yet.
+> For example, `ros2 topic echo /odom` will fail to trigger automated bridging if no ROS publisher exists on `/odom`, because the message type cannot be determined.
+> In contrast, `ros2 topic echo /odom nav_msgs/msg/Odometry` explicitly specifies the message type, allowing the subscriber to be created and automated bridging to be triggered if a matching Gazebo publisher exists.
+> - `gz topic -e` creates a raw subscription whose discovered Gazebo message type is `google.protobuf.Message`, so the automated bridge cannot determine the corresponding ROS-Gazebo type mapping.
