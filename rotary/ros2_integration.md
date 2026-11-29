@@ -188,8 +188,10 @@ See the [`ros_gz_bridge` automated bridging example](https://github.com/gazebosi
 for ROS parameter YAML, XML launch, and Python launch examples.
 
 **Note:** CLI tools such as `ros2 topic echo` and `gz topic -e` may not work as expected when used as endpoints to trigger automated bridging.
-`ros2 topic echo` may fail if no ROS publisher exists yet, before the automated bridge is created.
-`gz topic -e` creates a raw subscription whose discovered Gazebo message type is `google.protobuf.Message`, so the automated bridge cannot determine the corresponding ROS-Gazebo type mapping.
+- `ros2 topic echo` requires an explicitly specified message type if no ROS publisher exists yet.
+For example, `ros2 topic echo /odom` will fail to trigger automated bridging if no ROS publisher exists on `/odom`, because the message type cannot be determined.
+In contrast, `ros2 topic echo /odom nav_msgs/msg/Odometry` explicitly specifies the message type, allowing the subscriber to be created and automated bridging to be triggered if a matching Gazebo publisher exists.
+- `gz topic -e` creates a raw subscription whose discovered Gazebo message type is `google.protobuf.Message`, so the automated bridge cannot determine the corresponding ROS-Gazebo type mapping.
 
 ## Publish key strokes to ROS
 
