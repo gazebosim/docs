@@ -1,7 +1,12 @@
 # Gazebo Ionic
 
-Gazebo Ionic is the 9th major release of Gazebo. It is a
+Gazebo Ionic was the 9th major release of Gazebo. It was a
 short-term release.
+
+:::{warning}
+Ionic has reached end-of-life on December 2026. This page exists for archival purposes.
+Please refer to the latest supported version.
+:::
 
 ## Binary installation instructions
 
