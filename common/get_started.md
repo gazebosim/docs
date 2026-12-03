@@ -32,9 +32,9 @@ packages available for the platform to use:
 |Platform|Gazebo Versions|
 |---|---|
 | Ubuntu 26.04 Resolute | [Gazebo Jetty](/docs/jetty/install_ubuntu){.external} (recommended, also if using ROS 2 Lyrical) and [Gazebo Rotary](/docs/rotary/install_ubuntu){.external} (recommended if using ROS 2 Rolling)
-| Ubuntu 24.04 Noble | [Gazebo Jetty](/docs/jetty/install_ubuntu){.external} (recommended), [Gazebo Harmonic](/docs/harmonic/install_ubuntu){.external} (recommended if using ROS 2 Jazzy) and [Gazebo Ionic](/docs/ionic/install_ubuntu){.external} (recommended if using ROS 2 Kilted)
+| Ubuntu 24.04 Noble | [Gazebo Jetty](/docs/jetty/install_ubuntu){.external} (recommended) and [Gazebo Harmonic](/docs/harmonic/install_ubuntu){.external} (recommended if using ROS 2 Jazzy)
 | Ubuntu 22.04 Jammy | [Gazebo Harmonic](/docs/harmonic/install_ubuntu){.external} (recommended) and [Gazebo Fortress](/docs/fortress/install_ubuntu){.external} (recommended if using ROS 2 Humble)
-| macOS Sequoia arm64 (until August 2027) | [Gazebo Jetty](/docs/jetty/install_osx){.external} (recommended), [Gazebo Ionic](/docs/ionic/install_osx){.external}, [Gazebo Harmonic](/docs/harmonic/install_osx){.external} and [Gazebo Fortress](/docs/fortress/install_osx){.external}
+| macOS Sequoia arm64 (until August 2027) | [Gazebo Jetty](/docs/jetty/install_osx){.external} (recommended), [Gazebo Harmonic](/docs/harmonic/install_osx){.external} and [Gazebo Fortress](/docs/fortress/install_osx){.external}
 | Windows | Experimental support for [Gazebo Jetty](/docs/jetty/install_windows){.external} via conda-forge and Pixi. There are known runtime issues, [see this issue for details](https://github.com/gazebosim/gz-sim/issues/168).
 
 If the desired platform is not listed above or if a particular feature in a
@@ -43,7 +43,6 @@ there is an installation package per release available with all the
 installation options:
 
 * [Gazebo Jetty (LTS) installation](/docs/jetty/install){.external} options (EOL 2031 May)
-* [Gazebo Ionic installation](/docs/ionic/install){.external} options (EOL 2026 Dec)
 * [Gazebo Harmonic (LTS) installation](/docs/harmonic/install){.external} options (EOL 2029 May)
 * [Gazebo Fortress (LTS) installation](/docs/fortress/install){.external} options (EOL 2027 May)
 

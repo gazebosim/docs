@@ -27,7 +27,7 @@ installation instructions.
 | [Rotary](https://gazebosim.org/docs/rotary)              | Rolling   | —         | Experimental |
 | M                                                        | Mar, 2027 | Dec, 2028 |       |
 | [Jetty](https://gazebosim.org/docs/jetty)                | Sep, 2025 | May, 2031 | Long-term support (LTS) |
-| [Ionic](https://gazebosim.org/docs/ionic)                | Sep, 2024 | Dec, 2026 |       |
+| [Ionic](https://gazebosim.org/docs/ionic)                | Sep, 2024 | Dec, 2026 | End of life (EOL) |
 | [Harmonic](https://gazebosim.org/docs/harmonic)          | Sep, 2023 | May, 2029 | Long-term support (LTS) |
 | [Garden](https://gazebosim.org/docs/garden)              | Sep, 2022 | Nov, 2024 | End of life (EOL)       |
 | [Fortress](https://gazebosim.org/docs/fortress)          | Sep, 2021 | May, 2027 | Long-term support (LTS) |
@@ -45,7 +45,7 @@ gantt
                           
     M                  :gz_m,      2027-03, 2028-12
     Jetty       :crit, :jetty,     2025-09, 2031-05
-    Ionic       :crit, :ionic,     2024-09, 2026-12
+    Ionic              :ionic,     2024-09, 2026-12
     Harmonic    :crit, :harmonic,  2023-09, 2029-05
     Garden             :garden,    2022-09, 2024-11
     Fortress    :crit, :fortress,  2021-09, 2027-05
