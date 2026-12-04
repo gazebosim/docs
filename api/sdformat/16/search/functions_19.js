@@ -1,1 +1,1 @@
-../../15/search/all_19.js
+all_19.js

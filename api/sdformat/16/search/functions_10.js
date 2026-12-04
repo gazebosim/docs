@@ -1,1 +1,1 @@
-../../15/search/all_10.js
+all_10.js
