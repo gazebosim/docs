@@ -24,13 +24,30 @@ jobs:
 
           - ubuntu_distribution: noble
             gazebo_distribution: jetty
+
+          - ubuntu_distribution: noble
+            gazebo_distribution: rotary
     steps:
       - uses: ros-tooling/setup-ros@v0.7
       - name: 'Set up Gazebo'
+        if: matrix.gazebo_distribution != 'rotary'
         uses: gazebo-tooling/setup-gazebo@v0.3.0
         with:
           required-gazebo-distributions: ${{ matrix.gazebo_distribution }}
           # use-gazebo-prerelease: ${{ matrix.gazebo_distribution == 'next'}}
+      - name: 'Set up Rotary source build'
+        if: matrix.gazebo_distribution == 'rotary'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ca-certificates curl git python3-venv
+          sudo curl --fail --silent --show-error --location https://packages.osrfoundation.org/gazebo.gpg --output /usr/share/keyrings/pkgs-osrf-archive-keyring.gpg
+          for channel in stable nightly; do
+            echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/pkgs-osrf-archive-keyring.gpg] https://packages.osrfoundation.org/gazebo/ubuntu-${channel} noble main"
+          done | sudo tee /etc/apt/sources.list.d/gazebo-rotary.list > /dev/null
+          sudo apt-get update
+          python3 -m venv "$RUNNER_TEMP/rotary-tools"
+          "$RUNNER_TEMP/rotary-tools/bin/python" -m pip install vcstool colcon-common-extensions
+          echo "$RUNNER_TEMP/rotary-tools/bin" >> "$GITHUB_PATH"
       - name: 'Add Doxygen'
         run: sudo apt-get install -y doxygen graphviz texlive-latex-extra
       - name: 'Add missing dependencies'
