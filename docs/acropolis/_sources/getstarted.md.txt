@@ -141,3 +141,22 @@ should be functional. However, some GUI plugins like the Component Inspector
 may be buggy and interaction with certain GUI elements may cause the GUI
 to crash. Please ticket an issue at https://github.com/gazebosim/gz-sim/
 if you run into GUI problems on macOS.
+
+## Citing Gazebo
+
+If you use Gazebo in academic work, please cite the original Gazebo paper:
+
+```bibtex
+@inproceedings{koenig2004design,
+  title     = {Design and use paradigms for {Gazebo}, an open-source multi-robot simulator},
+  author    = {Koenig, Nathan and Howard, Andrew},
+  booktitle = {2004 IEEE/RSJ International Conference on Intelligent Robots and Systems (IROS)},
+  volume    = {3},
+  pages     = {2149--2154},
+  year      = {2004},
+  publisher = {IEEE},
+  doi       = {10.1109/IROS.2004.1389727}
+}
+```
+
+The paper is also available on [IEEE Xplore](https://ieeexplore.ieee.org/abstract/document/1389727/).
