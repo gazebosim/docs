@@ -1,1 +1,1 @@
-../../cmake/5/dynsections.js
+../../cmake/2/dynsections.js

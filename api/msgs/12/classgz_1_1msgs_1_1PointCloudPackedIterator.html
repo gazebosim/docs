@@ -167,6 +167,7 @@ class gz::msgs::PointCloudPackedIterator&lt; FieldType &gt;</div><p>Class that c
 </div><!-- fragment --><p>For iterating over "a", you do :</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classgz_1_1msgs_1_1PointCloudPackedIterator.html" title="Class that can iterate over a PointCloudPacked message.">PointCloudPackedIterator&lt;float&gt;</a> iterA(pcMsg, <span class="stringliteral">&quot;a&quot;</span>);</div>
 </div><!-- fragment --><p>And then access it through iterA[0] or *iterA.</p>
+<p>If the message layout is inconsistent with its data buffer (for example, point_step is zero, or the declared size of a field does not fit inside a point), the iterator compares equal to End() and an iteration loop over it does not run. If the size of data is not a whole number of points, only whole points are iterated; an empty data buffer is a valid cloud with zero points.</p>
 <p>For iterating over RGBA, you can access each element as uint8_t:</p>
 <div class="fragment"><div class="line"><a class="code hl_class" href="classgz_1_1msgs_1_1PointCloudPackedIterator.html" title="Class that can iterate over a PointCloudPacked message.">PointCloudPackedIterator&lt;uint8_t&gt;</a> iterR(pcMsg, <span class="stringliteral">&quot;r&quot;</span>);</div>
 <div class="line"><a class="code hl_class" href="classgz_1_1msgs_1_1PointCloudPackedIterator.html" title="Class that can iterate over a PointCloudPacked message.">PointCloudPackedIterator&lt;uint8_t&gt;</a> iterG(pcMsg, <span class="stringliteral">&quot;g&quot;</span>);</div>
