@@ -178,41 +178,41 @@
 <div class="line"><a name="l00033"></a><span class="lineno">   33</span>&#160;  <span class="comment">// Forward declaration.</span></div>
 <div class="line"><a name="l00034"></a><span class="lineno">   34</span>&#160;  <span class="keyword">class </span>Node;</div>
 <div class="line"><a name="l00035"></a><span class="lineno">   35</span>&#160; </div>
-<div class="line"><a name="l00039"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#aa460d7dee7b4394ce7d2040a4dfc6b70">   39</a></span>&#160;  <span class="keywordtype">void</span> GZ_TRANSPORT_VISIBLE <a class="code" href="namespacegz_1_1transport.html#aa460d7dee7b4394ce7d2040a4dfc6b70" title="Block the current thread until a SIGINT or SIGTERM is received. Note that this function registers a s...">waitForShutdown</a>();</div>
-<div class="line"><a name="l00040"></a><span class="lineno">   40</span>&#160; </div>
-<div class="line"><a name="l00050"></a><span class="lineno">   50</span>&#160;  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Pred&gt;</div>
-<div class="line"><a name="l00051"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#a78477c19916ba034172491d0bba250c8">   51</a></span>&#160;  <span class="keywordtype">bool</span> <a class="code" href="namespacegz_1_1transport.html#a78477c19916ba034172491d0bba250c8" title="Block until a predicate becomes true or a timeout expires. Polls by calling _pred() repeatedly with _...">waitUntil</a>(Pred _pred,</div>
-<div class="line"><a name="l00052"></a><span class="lineno">   52</span>&#160;                 <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _timeout =</div>
-<div class="line"><a name="l00053"></a><span class="lineno">   53</span>&#160;                     <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10000),</div>
-<div class="line"><a name="l00054"></a><span class="lineno">   54</span>&#160;                 <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _interval =</div>
-<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;                     <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10))</div>
-<div class="line"><a name="l00056"></a><span class="lineno">   56</span>&#160;  {</div>
-<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;    <span class="keyword">auto</span> deadline = <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/steady_clock/now.html">std::chrono::steady_clock::now</a>() + _timeout;</div>
-<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;    <span class="keywordflow">while</span> (<a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/steady_clock/now.html">std::chrono::steady_clock::now</a>() &lt; deadline)</div>
-<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;    {</div>
-<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;      <span class="keywordflow">if</span> (_pred())</div>
-<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
-<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;      <a class="codeRef" href="http://en.cppreference.com/w/cpp/thread/sleep_for.html">std::this_thread::sleep_for</a>(_interval);</div>
-<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    }</div>
-<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    <span class="keywordflow">return</span> _pred();</div>
-<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;  }</div>
-<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160; </div>
-<div class="line"><a name="l00072"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#aea13b6220910c55b947d1ba1b253a733">   72</a></span>&#160;  <span class="keywordtype">bool</span> GZ_TRANSPORT_VISIBLE <a class="code" href="namespacegz_1_1transport.html#aea13b6220910c55b947d1ba1b253a733" title="Block until a service is discovered or a timeout expires.">waitForService</a>(</div>
-<div class="line"><a name="l00073"></a><span class="lineno">   73</span>&#160;      <span class="keyword">const</span> <a class="code" href="classgz_1_1transport_1_1Node.html" title="A class that allows a client to communicate with other peers. There are two main communication modes:...">Node</a> &amp;_node,</div>
-<div class="line"><a name="l00074"></a><span class="lineno">   74</span>&#160;      <span class="keyword">const</span> <a class="codeRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_service,</div>
-<div class="line"><a name="l00075"></a><span class="lineno">   75</span>&#160;      <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _timeout =</div>
-<div class="line"><a name="l00076"></a><span class="lineno">   76</span>&#160;          <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10000));</div>
-<div class="line"><a name="l00077"></a><span class="lineno">   77</span>&#160; </div>
-<div class="line"><a name="l00083"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#a586d7565fe62c1029c250f23878319c6">   83</a></span>&#160;  <span class="keywordtype">bool</span> GZ_TRANSPORT_VISIBLE <a class="code" href="namespacegz_1_1transport.html#a586d7565fe62c1029c250f23878319c6" title="Block until a topic is discovered or a timeout expires.">waitForTopic</a>(</div>
-<div class="line"><a name="l00084"></a><span class="lineno">   84</span>&#160;      <span class="keyword">const</span> <a class="code" href="classgz_1_1transport_1_1Node.html" title="A class that allows a client to communicate with other peers. There are two main communication modes:...">Node</a> &amp;_node,</div>
-<div class="line"><a name="l00085"></a><span class="lineno">   85</span>&#160;      <span class="keyword">const</span> <a class="codeRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic,</div>
-<div class="line"><a name="l00086"></a><span class="lineno">   86</span>&#160;      <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _timeout =</div>
-<div class="line"><a name="l00087"></a><span class="lineno">   87</span>&#160;          <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10000));</div>
-<div class="line"><a name="l00088"></a><span class="lineno">   88</span>&#160;  }</div>
-<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;}</div>
-<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160; </div>
-<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;<span class="comment">// GZ_TRANSPORT_WAITHELPERS_HH_</span></div>
-<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;<span class="preprocessor">#endif</span></div>
+<div class="line"><a name="l00044"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#aa460d7dee7b4394ce7d2040a4dfc6b70">   44</a></span>&#160;  <span class="keywordtype">void</span> GZ_TRANSPORT_VISIBLE <a class="code" href="namespacegz_1_1transport.html#aa460d7dee7b4394ce7d2040a4dfc6b70" title="Block the current thread until a SIGINT or SIGTERM is received. Note that this function registers a s...">waitForShutdown</a>();</div>
+<div class="line"><a name="l00045"></a><span class="lineno">   45</span>&#160; </div>
+<div class="line"><a name="l00055"></a><span class="lineno">   55</span>&#160;  <span class="keyword">template</span> &lt;<span class="keyword">typename</span> Pred&gt;</div>
+<div class="line"><a name="l00056"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#a78477c19916ba034172491d0bba250c8">   56</a></span>&#160;  <span class="keywordtype">bool</span> <a class="code" href="namespacegz_1_1transport.html#a78477c19916ba034172491d0bba250c8" title="Block until a predicate becomes true or a timeout expires. Polls by calling _pred() repeatedly with _...">waitUntil</a>(Pred _pred,</div>
+<div class="line"><a name="l00057"></a><span class="lineno">   57</span>&#160;                 <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _timeout =</div>
+<div class="line"><a name="l00058"></a><span class="lineno">   58</span>&#160;                     <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10000),</div>
+<div class="line"><a name="l00059"></a><span class="lineno">   59</span>&#160;                 <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _interval =</div>
+<div class="line"><a name="l00060"></a><span class="lineno">   60</span>&#160;                     <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10))</div>
+<div class="line"><a name="l00061"></a><span class="lineno">   61</span>&#160;  {</div>
+<div class="line"><a name="l00062"></a><span class="lineno">   62</span>&#160;    <span class="keyword">auto</span> deadline = <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/steady_clock/now.html">std::chrono::steady_clock::now</a>() + _timeout;</div>
+<div class="line"><a name="l00063"></a><span class="lineno">   63</span>&#160;    <span class="keywordflow">while</span> (<a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/steady_clock/now.html">std::chrono::steady_clock::now</a>() &lt; deadline)</div>
+<div class="line"><a name="l00064"></a><span class="lineno">   64</span>&#160;    {</div>
+<div class="line"><a name="l00065"></a><span class="lineno">   65</span>&#160;      <span class="keywordflow">if</span> (_pred())</div>
+<div class="line"><a name="l00066"></a><span class="lineno">   66</span>&#160;        <span class="keywordflow">return</span> <span class="keyword">true</span>;</div>
+<div class="line"><a name="l00067"></a><span class="lineno">   67</span>&#160;      <a class="codeRef" href="http://en.cppreference.com/w/cpp/thread/sleep_for.html">std::this_thread::sleep_for</a>(_interval);</div>
+<div class="line"><a name="l00068"></a><span class="lineno">   68</span>&#160;    }</div>
+<div class="line"><a name="l00069"></a><span class="lineno">   69</span>&#160;    <span class="keywordflow">return</span> _pred();</div>
+<div class="line"><a name="l00070"></a><span class="lineno">   70</span>&#160;  }</div>
+<div class="line"><a name="l00071"></a><span class="lineno">   71</span>&#160; </div>
+<div class="line"><a name="l00077"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#aea13b6220910c55b947d1ba1b253a733">   77</a></span>&#160;  <span class="keywordtype">bool</span> GZ_TRANSPORT_VISIBLE <a class="code" href="namespacegz_1_1transport.html#aea13b6220910c55b947d1ba1b253a733" title="Block until a service is discovered or a timeout expires.">waitForService</a>(</div>
+<div class="line"><a name="l00078"></a><span class="lineno">   78</span>&#160;      <span class="keyword">const</span> <a class="code" href="classgz_1_1transport_1_1Node.html" title="A class that allows a client to communicate with other peers. There are two main communication modes:...">Node</a> &amp;_node,</div>
+<div class="line"><a name="l00079"></a><span class="lineno">   79</span>&#160;      <span class="keyword">const</span> <a class="codeRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_service,</div>
+<div class="line"><a name="l00080"></a><span class="lineno">   80</span>&#160;      <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _timeout =</div>
+<div class="line"><a name="l00081"></a><span class="lineno">   81</span>&#160;          <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10000));</div>
+<div class="line"><a name="l00082"></a><span class="lineno">   82</span>&#160; </div>
+<div class="line"><a name="l00088"></a><span class="lineno"><a class="line" href="namespacegz_1_1transport.html#a586d7565fe62c1029c250f23878319c6">   88</a></span>&#160;  <span class="keywordtype">bool</span> GZ_TRANSPORT_VISIBLE <a class="code" href="namespacegz_1_1transport.html#a586d7565fe62c1029c250f23878319c6" title="Block until a topic is discovered or a timeout expires.">waitForTopic</a>(</div>
+<div class="line"><a name="l00089"></a><span class="lineno">   89</span>&#160;      <span class="keyword">const</span> <a class="code" href="classgz_1_1transport_1_1Node.html" title="A class that allows a client to communicate with other peers. There are two main communication modes:...">Node</a> &amp;_node,</div>
+<div class="line"><a name="l00090"></a><span class="lineno">   90</span>&#160;      <span class="keyword">const</span> <a class="codeRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic,</div>
+<div class="line"><a name="l00091"></a><span class="lineno">   91</span>&#160;      <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a> _timeout =</div>
+<div class="line"><a name="l00092"></a><span class="lineno">   92</span>&#160;          <a class="codeRef" href="http://en.cppreference.com/w/cpp/chrono/duration.html">std::chrono::milliseconds</a>(10000));</div>
+<div class="line"><a name="l00093"></a><span class="lineno">   93</span>&#160;  }</div>
+<div class="line"><a name="l00094"></a><span class="lineno">   94</span>&#160;}</div>
+<div class="line"><a name="l00095"></a><span class="lineno">   95</span>&#160; </div>
+<div class="line"><a name="l00096"></a><span class="lineno">   96</span>&#160;<span class="comment">// GZ_TRANSPORT_WAITHELPERS_HH_</span></div>
+<div class="line"><a name="l00097"></a><span class="lineno">   97</span>&#160;<span class="preprocessor">#endif</span></div>
 </div><!-- fragment --></div><!-- contents -->
       </div>
     </main>
