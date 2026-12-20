@@ -1,1 +1,1 @@
-../../cmake/2/jquery.js
+../../cmake/5/jquery.js
