@@ -160,6 +160,15 @@ Typedefs</h2></td></tr>
 <tr class="memitem:abef61c3442e6576634136af79491b249"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegz_1_1sim_1_1events.html#abef61c3442e6576634136af79491b249">LoadSdfPlugins</a> = <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">common::EventT</a>&lt; void(<a class="el" href="namespacegz_1_1sim.html#ad83694d867b0e3a9446b535b5dfd208d">Entity</a>, sdf::Plugins), struct LoadPluginsTag &gt;</td></tr>
 <tr class="memdesc:abef61c3442e6576634136af79491b249"><td class="mdescLeft">&#160;</td><td class="mdescRight">Event used to load plugins for an entity into simulation. Pass in the entity which will own the plugins, and an SDF element for the entity, which may contain multiple <code>&lt;plugin&gt;</code> tags. Makre sure that you don't also connect to the LoadPlugins event.  <a href="namespacegz_1_1sim_1_1events.html#abef61c3442e6576634136af79491b249">More...</a><br /></td></tr>
 <tr class="separator:abef61c3442e6576634136af79491b249"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a255c78a2d12174b740c506862e958fb8"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegz_1_1sim_1_1events.html#a255c78a2d12174b740c506862e958fb8">OnDemandPostRender</a> = <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">gz::common::EventT</a>&lt; void(void), struct OnDemandPostRenderTag &gt;</td></tr>
+<tr class="memdesc:a255c78a2d12174b740c506862e958fb8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like PostRender, but connecting to it doesn't make the Sensors system render on every iteration. See OnDemandPreRender.  <a href="namespacegz_1_1sim_1_1events.html#a255c78a2d12174b740c506862e958fb8">More...</a><br /></td></tr>
+<tr class="separator:a255c78a2d12174b740c506862e958fb8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e6864d39d3e7823fdf2bd872a187e73"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegz_1_1sim_1_1events.html#a4e6864d39d3e7823fdf2bd872a187e73">OnDemandPreRender</a> = <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">gz::common::EventT</a>&lt; void(void), struct OnDemandPreRenderTag &gt;</td></tr>
+<tr class="memdesc:a4e6864d39d3e7823fdf2bd872a187e73"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like PreRender, but connecting to it doesn't make the Sensors system render on every iteration.  <a href="namespacegz_1_1sim_1_1events.html#a4e6864d39d3e7823fdf2bd872a187e73">More...</a><br /></td></tr>
+<tr class="separator:a4e6864d39d3e7823fdf2bd872a187e73"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab312f78187fce9de5ac5a6f16c5004b7"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegz_1_1sim_1_1events.html#ab312f78187fce9de5ac5a6f16c5004b7">OnDemandRender</a> = <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">gz::common::EventT</a>&lt; void(void), struct OnDemandRenderTag &gt;</td></tr>
+<tr class="memdesc:ab312f78187fce9de5ac5a6f16c5004b7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Like Render, but connecting to it doesn't make the Sensors system render on every iteration. See OnDemandPreRender.  <a href="namespacegz_1_1sim_1_1events.html#ab312f78187fce9de5ac5a6f16c5004b7">More...</a><br /></td></tr>
+<tr class="separator:ab312f78187fce9de5ac5a6f16c5004b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6befb470e9c546d5f1f75b8de870af9d"><td class="memItemLeft" align="right" valign="top">using&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacegz_1_1sim_1_1events.html#a6befb470e9c546d5f1f75b8de870af9d">Pause</a> = <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">gz::common::EventT</a>&lt; void(bool), struct PauseTag &gt;</td></tr>
 <tr class="memdesc:a6befb470e9c546d5f1f75b8de870af9d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pause event can be used to pause or unpause simulation. Emit a value of true to pause simulation, and emit a value of false to unpause simulation.  <a href="namespacegz_1_1sim_1_1events.html#a6befb470e9c546d5f1f75b8de870af9d">More...</a><br /></td></tr>
 <tr class="separator:a6befb470e9c546d5f1f75b8de870af9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -234,6 +243,59 @@ Typedefs</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Event used to load plugins for an entity into simulation. Pass in the entity which will own the plugins, and an SDF element for the entity, which may contain multiple <code>&lt;plugin&gt;</code> tags. Makre sure that you don't also connect to the LoadPlugins event. </p>
+
+</div>
+</div>
+<a id="a255c78a2d12174b740c506862e958fb8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a255c78a2d12174b740c506862e958fb8">&#9670;&nbsp;</a></span>OnDemandPostRender</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespacegz_1_1sim_1_1events.html#a255c78a2d12174b740c506862e958fb8">OnDemandPostRender</a> =  <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">gz::common::EventT</a>&lt;void(void), struct OnDemandPostRenderTag&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Like PostRender, but connecting to it doesn't make the Sensors system render on every iteration. See OnDemandPreRender. </p>
+
+</div>
+</div>
+<a id="a4e6864d39d3e7823fdf2bd872a187e73"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e6864d39d3e7823fdf2bd872a187e73">&#9670;&nbsp;</a></span>OnDemandPreRender</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespacegz_1_1sim_1_1events.html#a4e6864d39d3e7823fdf2bd872a187e73">OnDemandPreRender</a> =  <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">gz::common::EventT</a>&lt;void(void), struct OnDemandPreRenderTag&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Like PreRender, but connecting to it doesn't make the Sensors system render on every iteration. </p>
+<p>While anything is connected to the PreRender, Render or PostRender events, the Sensors system renders a frame on every iteration, because those callbacks may need to be called on every iteration. A system that only needs the frames that it requests with ForceRender connects to OnDemandPreRender, OnDemandRender and OnDemandPostRender instead. They are emitted in the rendering thread in every frame that is rendered, whoever asked for it, right after PreRender, Render and PostRender.</p>
+<p>The Sensors system decides whether to render in its PostUpdate, so request the frame with ForceRender in PreUpdate or Update. A request made in PostUpdate may come after that decision, and is then served in the next iteration. The frame may also start before the requesting system's PostUpdate of the same iteration runs, so data passed from PostUpdate to the rendering thread should carry the simulation time of its iteration, to match it with the frame's gz::rendering::Scene::Time() in the callbacks.</p>
+<p>For example: </p><div class="fragment"><div class="line">this-&gt;preRenderConn =</div>
+<div class="line">    _eventMgr.Connect&lt;<a class="code" href="namespacegz_1_1sim_1_1events.html#a4e6864d39d3e7823fdf2bd872a187e73" title="Like PreRender, but connecting to it doesn&#39;t make the Sensors system render on every iteration.">events::OnDemandPreRender</a>&gt;(</div>
+<div class="line">    <a class="codeRef" href="http://en.cppreference.com/w/cpp/utility/functional/bind.html">std::bind</a>(&amp;MySystem::OnPreRender, <span class="keyword">this</span>));</div>
+</div><!-- fragment --> 
+</div>
+</div>
+<a id="ab312f78187fce9de5ac5a6f16c5004b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab312f78187fce9de5ac5a6f16c5004b7">&#9670;&nbsp;</a></span>OnDemandRender</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">using <a class="el" href="namespacegz_1_1sim_1_1events.html#ab312f78187fce9de5ac5a6f16c5004b7">OnDemandRender</a> =  <a class="elRef" href="https://gazebosim.org/api/common/5/classgz_1_1common_1_1EventT.html">gz::common::EventT</a>&lt;void(void), struct OnDemandRenderTag&gt;</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Like Render, but connecting to it doesn't make the Sensors system render on every iteration. See OnDemandPreRender. </p>
 
 </div>
 </div>

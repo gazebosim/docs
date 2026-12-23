@@ -353,7 +353,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a11bf4dbdb24337f72ded9e6ada2dac35"><td class="mdescLeft">&#160;</td><td class="mdescRight">Determine your login name.  <a href="namespaceignition_1_1transport.html#a11bf4dbdb24337f72ded9e6ada2dac35">More...</a><br /></td></tr>
 <tr class="separator:a11bf4dbdb24337f72ded9e6ada2dac35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af38bca501993d613057e1b45e7c1af68"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespaceignition_1_1transport.html#af38bca501993d613057e1b45e7c1af68">waitForShutdown</a> ()</td></tr>
-<tr class="memdesc:af38bca501993d613057e1b45e7c1af68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block the current thread until a SIGINT or SIGTERM is received. Note that this function registers a signal handler. Do not use this function if you want to manage yourself SIGINT/SIGTERM.  <a href="namespaceignition_1_1transport.html#af38bca501993d613057e1b45e7c1af68">More...</a><br /></td></tr>
+<tr class="memdesc:af38bca501993d613057e1b45e7c1af68"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block the current thread until a SIGINT or SIGTERM is received. Note that this function registers a signal handler. Do not use this function if you want to manage yourself SIGINT/SIGTERM. Shutdown stays requested once a signal is received: a single signal releases every thread blocked in this function, and any later call returns immediately. If the resources needed to wait cannot be created, this function prints an error and returns immediately.  <a href="namespaceignition_1_1transport.html#af38bca501993d613057e1b45e7c1af68">More...</a><br /></td></tr>
 <tr class="separator:af38bca501993d613057e1b45e7c1af68"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a name="var-members"></a>
@@ -1085,7 +1085,7 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Block the current thread until a SIGINT or SIGTERM is received. Note that this function registers a signal handler. Do not use this function if you want to manage yourself SIGINT/SIGTERM. </p>
+<p>Block the current thread until a SIGINT or SIGTERM is received. Note that this function registers a signal handler. Do not use this function if you want to manage yourself SIGINT/SIGTERM. Shutdown stays requested once a signal is received: a single signal releases every thread blocked in this function, and any later call returns immediately. If the resources needed to wait cannot be created, this function prints an error and returns immediately. </p>
 
 </div>
 </div>
