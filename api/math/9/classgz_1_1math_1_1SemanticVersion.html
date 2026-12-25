@@ -190,7 +190,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:aea4dd80f2b613ad608c70abde920425f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Greater than or equal comparison operator.  <br /></td></tr>
 <tr class="separator:aea4dd80f2b613ad608c70abde920425f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adf11fd88ae0c2311b3c0b679c45d4d13" id="r_adf11fd88ae0c2311b3c0b679c45d4d13"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classgz_1_1math_1_1Matrix6.html">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgz_1_1math_1_1SemanticVersion.html#adf11fd88ae0c2311b3c0b679c45d4d13">Parse</a> (<a class="el" href="classgz_1_1math_1_1Matrix6.html">const</a> <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;<a class="el" href="classgz_1_1math_1_1Matrix6.html">_versionStr</a>)</td></tr>
-<tr class="memdesc:adf11fd88ae0c2311b3c0b679c45d4d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a version string and set the major, minor, patch numbers, and prerelease and build strings.  <br /></td></tr>
+<tr class="memdesc:adf11fd88ae0c2311b3c0b679c45d4d13"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse a version string and set the major, minor, patch numbers, and prerelease and build strings. The format is major[.minor[.patch]][-prerelease][+build], so minor and patch are optional and default to 0, e.g. "2" and "2.1" are read as 2.0.0 and 2.1.0. Surrounding whitespace is ignored. If parsing fails, this version is left unchanged.  <br /></td></tr>
 <tr class="separator:adf11fd88ae0c2311b3c0b679c45d4d13"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a563115461e7623768bb08f0a671c5e0b" id="r_a563115461e7623768bb08f0a671c5e0b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classgz_1_1math_1_1Matrix6.html">unsigned</a> <a class="el" href="classgz_1_1math_1_1Matrix6.html">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgz_1_1math_1_1SemanticVersion.html#a563115461e7623768bb08f0a671c5e0b">Patch</a> () <a class="el" href="classgz_1_1math_1_1Matrix6.html">const</a></td></tr>
 <tr class="memdesc:a563115461e7623768bb08f0a671c5e0b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the patch number.  <br /></td></tr>
@@ -564,14 +564,14 @@ Public Member Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Parse a version string and set the major, minor, patch numbers, and prerelease and build strings. </p>
+<p>Parse a version string and set the major, minor, patch numbers, and prerelease and build strings. The format is major[.minor[.patch]][-prerelease][+build], so minor and patch are optional and default to 0, e.g. "2" and "2.1" are read as 2.0.0 and 2.1.0. Surrounding whitespace is ignored. If parsing fails, this version is left unchanged. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramdir">[in]</td><td class="paramname">_versionStr</td><td>The version string, such as "1.2.3-pr+123" </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>True on success. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>True on success, false if _versionStr is not a valid version. </dd></dl>
 
 </div>
 </div>

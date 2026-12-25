@@ -213,6 +213,18 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a17365edad02e63a516edec4bf0005fd5" id="r_a17365edad02e63a516edec4bf0005fd5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="classgz_1_1transport_1_1Node_1_1Publisher.html">Node::Publisher</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a17365edad02e63a516edec4bf0005fd5">Advertise</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_msgTypeName, const <a class="el" href="classgz_1_1transport_1_1AdvertiseMessageOptions.html">AdvertiseMessageOptions</a> &amp;_options=<a class="el" href="classgz_1_1transport_1_1AdvertiseMessageOptions.html">AdvertiseMessageOptions</a>())</td></tr>
 <tr class="memdesc:a17365edad02e63a516edec4bf0005fd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advertise a new topic. If a topic is currently advertised, you cannot advertise it a second time (regardless of its type).  <br /></td></tr>
 <tr class="separator:a17365edad02e63a516edec4bf0005fd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95fb2bca30e353f1eb6ef60543581934" id="r_a95fb2bca30e353f1eb6ef60543581934"><td class="memTemplParams" colspan="2">template&lt;typename MessageT , typename F , detail::EnableCallbackAdapter&lt; F, detail::TwoArgumentAdvertise&lt; MessageT &gt; &gt;  = 0, <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/declval.html">std::enable_if_t</a>&lt; detail::IsSingleMessageCallback&lt; F, MessageT &gt;(), int &gt;  = 0&gt; </td></tr>
+<tr class="memitem:a95fb2bca30e353f1eb6ef60543581934"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a95fb2bca30e353f1eb6ef60543581934">Advertise</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, F &amp;&amp;_callback)</td></tr>
+<tr class="memdesc:a95fb2bca30e353f1eb6ef60543581934"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advertise a request-only or reply-only service. Specify MessageT explicitly for a callable. Existing callback and publisher options conversions take precedence.  <br /></td></tr>
+<tr class="separator:a95fb2bca30e353f1eb6ef60543581934"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bd48fd930425766ac2835b61da860d6" id="r_a1bd48fd930425766ac2835b61da860d6"><td class="memTemplParams" colspan="2">template&lt;typename MessageT , typename F , detail::EnableCallbackAdapter&lt; F, detail::SingleMessageCallback&lt; MessageT &gt; &gt;  = 0, <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/declval.html">std::enable_if_t</a>&lt; detail::IsSingleMessageCallback&lt; F, MessageT &gt;(), int &gt;  = 0&gt; </td></tr>
+<tr class="memitem:a1bd48fd930425766ac2835b61da860d6"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a1bd48fd930425766ac2835b61da860d6">Advertise</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, F &amp;&amp;_callback, const <a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a> &amp;_options)</td></tr>
+<tr class="memdesc:a1bd48fd930425766ac2835b61da860d6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advertise a single-message service with explicit options. Specify MessageT explicitly for a callable.  <br /></td></tr>
+<tr class="separator:a1bd48fd930425766ac2835b61da860d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb15ca83d7ffdd1adf746162d0ee44e6" id="r_aeb15ca83d7ffdd1adf746162d0ee44e6"><td class="memTemplParams" colspan="2">template&lt;typename RequestT , typename ReplyT , typename F , detail::EnableServiceCallback&lt; F, bool, const RequestT &amp;, ReplyT &amp; &gt;  = 0&gt; </td></tr>
+<tr class="memitem:aeb15ca83d7ffdd1adf746162d0ee44e6"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#aeb15ca83d7ffdd1adf746162d0ee44e6">Advertise</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, F &amp;&amp;_callback, const <a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a> &amp;_options=<a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a>())</td></tr>
+<tr class="memdesc:aeb15ca83d7ffdd1adf746162d0ee44e6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advertise a service with a request and a reply. Specify RequestT and ReplyT explicitly for a callable.  <br /></td></tr>
+<tr class="separator:aeb15ca83d7ffdd1adf746162d0ee44e6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4ee8732f7ae481ecc4fc5a13757b9ae4" id="r_a4ee8732f7ae481ecc4fc5a13757b9ae4"><td class="memTemplParams" colspan="2">template&lt;typename RequestT , typename ReplyT &gt; </td></tr>
 <tr class="memitem:a4ee8732f7ae481ecc4fc5a13757b9ae4"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a4ee8732f7ae481ecc4fc5a13757b9ae4">Advertise</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/functional/function.html">std::function</a>&lt; bool(const RequestT &amp;_request, ReplyT &amp;_reply)&gt; _callback, const <a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a> &amp;_options=<a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a>())</td></tr>
 <tr class="memdesc:a4ee8732f7ae481ecc4fc5a13757b9ae4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Advertise a new service. In this version the callback is a lambda function.  <br /></td></tr>
@@ -263,6 +275,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a24cad71cc4fa66f1ce67ea55b9fcd47c"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a24cad71cc4fa66f1ce67ea55b9fcd47c">Request</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, const RequestT &amp;_request, const unsigned int &amp;_timeout, ReplyT &amp;_reply, bool &amp;_result)</td></tr>
 <tr class="memdesc:a24cad71cc4fa66f1ce67ea55b9fcd47c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request a new service using a blocking call.  <br /></td></tr>
 <tr class="separator:a24cad71cc4fa66f1ce67ea55b9fcd47c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a58e67bf571335010e443bbd935fac5db" id="r_a58e67bf571335010e443bbd935fac5db"><td class="memTemplParams" colspan="2">template&lt;typename RequestT , typename ReplyT , typename F , detail::EnableCallbackAdapter&lt; F, detail::ResponseCallback&lt; ReplyT &gt; &gt;  = 0, detail::EnableServiceCallback&lt; F, void, const ReplyT &amp;, bool &gt;  = 0&gt; </td></tr>
+<tr class="memitem:a58e67bf571335010e443bbd935fac5db"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a58e67bf571335010e443bbd935fac5db">Request</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, const RequestT &amp;_request, F &amp;&amp;_callback)</td></tr>
+<tr class="memdesc:a58e67bf571335010e443bbd935fac5db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request a service asynchronously with a response callback. Specify RequestT and ReplyT explicitly for a callable.  <br /></td></tr>
+<tr class="separator:a58e67bf571335010e443bbd935fac5db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1fd711627ccbe1805ff65573670caddc" id="r_a1fd711627ccbe1805ff65573670caddc"><td class="memTemplParams" colspan="2">template&lt;typename RequestT , typename ReplyT &gt; </td></tr>
 <tr class="memitem:a1fd711627ccbe1805ff65573670caddc"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a1fd711627ccbe1805ff65573670caddc">Request</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, const RequestT &amp;_request, <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/functional/function.html">std::function</a>&lt; void(const ReplyT &amp;_reply, const bool _result)&gt; &amp;_callback)</td></tr>
 <tr class="memdesc:a1fd711627ccbe1805ff65573670caddc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request a new service using a non-blocking call. In this version the callback is a lambda function.  <br /></td></tr>
@@ -279,6 +295,10 @@ Public Member Functions</h2></td></tr>
 <tr class="memitem:a1e37eb77cdb5c047b63216e385af1648"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a1e37eb77cdb5c047b63216e385af1648">Request</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, const unsigned int &amp;_timeout, ReplyT &amp;_reply, bool &amp;_result)</td></tr>
 <tr class="memdesc:a1e37eb77cdb5c047b63216e385af1648"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request a new service without input parameter using a blocking call.  <br /></td></tr>
 <tr class="separator:a1e37eb77cdb5c047b63216e385af1648"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af3979df47b492e07a26f109fa0cac815" id="r_af3979df47b492e07a26f109fa0cac815"><td class="memTemplParams" colspan="2">template&lt;typename ReplyT , typename F , detail::EnableCallbackAdapter&lt; F, detail::ResponseCallback&lt; ReplyT &gt; &gt;  = 0, detail::EnableServiceCallback&lt; F, void, const ReplyT &amp;, bool &gt;  = 0&gt; </td></tr>
+<tr class="memitem:af3979df47b492e07a26f109fa0cac815"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#af3979df47b492e07a26f109fa0cac815">Request</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, F &amp;&amp;_callback)</td></tr>
+<tr class="memdesc:af3979df47b492e07a26f109fa0cac815"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request a service asynchronously without input. Specify ReplyT explicitly for a callable.  <br /></td></tr>
+<tr class="separator:af3979df47b492e07a26f109fa0cac815"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a32204036b75e84f5c495f77bb932c0fa" id="r_a32204036b75e84f5c495f77bb932c0fa"><td class="memTemplParams" colspan="2">template&lt;typename ReplyT &gt; </td></tr>
 <tr class="memitem:a32204036b75e84f5c495f77bb932c0fa"><td class="memTemplItemLeft" align="right" valign="top">bool&#160;</td><td class="memTemplItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a32204036b75e84f5c495f77bb932c0fa">Request</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic, <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/functional/function.html">std::function</a>&lt; void(const ReplyT &amp;_reply, const bool _result)&gt; &amp;_callback)</td></tr>
 <tr class="memdesc:a32204036b75e84f5c495f77bb932c0fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Request a new service without input parameter using a non-blocking call. In this version the callback is a lambda function.  <br /></td></tr>
@@ -320,7 +340,7 @@ Public Member Functions</h2></td></tr>
 <tr class="memdesc:af36626e285ff2fdabd84be0e9217b640"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the list of topics currently advertised in the network. Note that this function can block for some time if the discovery is in its initialization phase. The value of the "heartbeatInterval" constant, with a default value of 1000 ms, sets the maximum blocking time period.  <br /></td></tr>
 <tr class="separator:af36626e285ff2fdabd84be0e9217b640"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab6bea29832d73ef9912d01a98ea42a19" id="r_ab6bea29832d73ef9912d01a98ea42a19"><td class="memItemLeft" align="right" valign="top">std::optional&lt; <a class="el" href="classgz_1_1transport_1_1TopicStatistics.html">TopicStatistics</a> &gt;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#ab6bea29832d73ef9912d01a98ea42a19">TopicStats</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic) const</td></tr>
-<tr class="memdesc:ab6bea29832d73ef9912d01a98ea42a19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current statistics for a topic. <a class="el" href="classgz_1_1transport_1_1Statistics.html" title="Computes the rolling average, min, max, and standard deviation for a set of samples.">Statistics</a> must have been enabled using the EnableStatistics function, otherwise the return value will be std::nullopt.  <br /></td></tr>
+<tr class="memdesc:ab6bea29832d73ef9912d01a98ea42a19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current statistics for a topic. <a class="el" href="classgz_1_1transport_1_1Statistics.html" title="Computes the rolling average, min, max, and standard deviation for a set of samples.">Statistics</a> must have been enabled using the EnableStatistics function, otherwise the return value will be <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/declval.html">std::nullopt</a>.  <br /></td></tr>
 <tr class="separator:ab6bea29832d73ef9912d01a98ea42a19"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7323cc3587718eca814fc95f9b61806c" id="r_a7323cc3587718eca814fc95f9b61806c"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classgz_1_1transport_1_1Node.html#a7323cc3587718eca814fc95f9b61806c">UnadvertiseSrv</a> (const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;_topic)</td></tr>
 <tr class="memdesc:a7323cc3587718eca814fc95f9b61806c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unadvertise a service.  <br /></td></tr>
@@ -489,7 +509,7 @@ Public Member Functions</h2></td></tr>
 </div>
 </div>
 <a id="a3d4b4773db7350b906421c8eaa73778d" name="a3d4b4773db7350b906421c8eaa73778d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3d4b4773db7350b906421c8eaa73778d">&#9670;&#160;</a></span>Advertise() <span class="overload">[1/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d4b4773db7350b906421c8eaa73778d">&#9670;&#160;</a></span>Advertise() <span class="overload">[1/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -542,7 +562,7 @@ template&lt;typename RequestT , typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="ae27484097df58cc4bc0b503e47d3c660" name="ae27484097df58cc4bc0b503e47d3c660"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae27484097df58cc4bc0b503e47d3c660">&#9670;&#160;</a></span>Advertise() <span class="overload">[2/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae27484097df58cc4bc0b503e47d3c660">&#9670;&#160;</a></span>Advertise() <span class="overload">[2/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -594,7 +614,7 @@ template&lt;typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="ad5fb2eca298cbd66aab3490e5966e72f" name="ad5fb2eca298cbd66aab3490e5966e72f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad5fb2eca298cbd66aab3490e5966e72f">&#9670;&#160;</a></span>Advertise() <span class="overload">[3/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad5fb2eca298cbd66aab3490e5966e72f">&#9670;&#160;</a></span>Advertise() <span class="overload">[3/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -654,7 +674,7 @@ template&lt;typename ClassT , typename RequestT , typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="a17b2c056f4e278025c088fe9d55c6d35" name="a17b2c056f4e278025c088fe9d55c6d35"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17b2c056f4e278025c088fe9d55c6d35">&#9670;&#160;</a></span>Advertise() <span class="overload">[4/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a17b2c056f4e278025c088fe9d55c6d35">&#9670;&#160;</a></span>Advertise() <span class="overload">[4/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -713,7 +733,7 @@ template&lt;typename ClassT , typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="a48c80e1b3823d9071045da3adfe6f8d0" name="a48c80e1b3823d9071045da3adfe6f8d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a48c80e1b3823d9071045da3adfe6f8d0">&#9670;&#160;</a></span>Advertise() <span class="overload">[5/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a48c80e1b3823d9071045da3adfe6f8d0">&#9670;&#160;</a></span>Advertise() <span class="overload">[5/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -754,7 +774,7 @@ template&lt;typename MessageT &gt; </div>
 </div>
 </div>
 <a id="a17365edad02e63a516edec4bf0005fd5" name="a17365edad02e63a516edec4bf0005fd5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a17365edad02e63a516edec4bf0005fd5">&#9670;&#160;</a></span>Advertise() <span class="overload">[6/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a17365edad02e63a516edec4bf0005fd5">&#9670;&#160;</a></span>Advertise() <span class="overload">[6/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -799,8 +819,142 @@ template&lt;typename MessageT &gt; </div>
 
 </div>
 </div>
+<a id="a95fb2bca30e353f1eb6ef60543581934" name="a95fb2bca30e353f1eb6ef60543581934"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a95fb2bca30e353f1eb6ef60543581934">&#9670;&#160;</a></span>Advertise() <span class="overload">[7/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MessageT , typename F , detail::EnableCallbackAdapter&lt; F, detail::TwoArgumentAdvertise&lt; MessageT &gt; &gt;  = 0, <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/declval.html">std::enable_if_t</a>&lt; detail::IsSingleMessageCallback&lt; F, MessageT &gt;(), int &gt;  = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Advertise </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;&#160;</td>
+          <td class="paramname"><em>_topic</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramname"><em>_callback</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advertise a request-only or reply-only service. Specify MessageT explicitly for a callable. Existing callback and publisher options conversions take precedence. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">_topic</td><td>Service name. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_callback</td><td>Copyable callback with signature void(const MessageT &amp;) to receive a request, or bool(MessageT &amp;) to fill a mutable reply and return true on success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the service was successfully advertised. </dd></dl>
+
+</div>
+</div>
+<a id="a1bd48fd930425766ac2835b61da860d6" name="a1bd48fd930425766ac2835b61da860d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bd48fd930425766ac2835b61da860d6">&#9670;&#160;</a></span>Advertise() <span class="overload">[8/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename MessageT , typename F , detail::EnableCallbackAdapter&lt; F, detail::SingleMessageCallback&lt; MessageT &gt; &gt;  = 0, <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/declval.html">std::enable_if_t</a>&lt; detail::IsSingleMessageCallback&lt; F, MessageT &gt;(), int &gt;  = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Advertise </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;&#160;</td>
+          <td class="paramname"><em>_topic</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramname"><em>_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a> &amp;&#160;</td>
+          <td class="paramname"><em>_options</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advertise a single-message service with explicit options. Specify MessageT explicitly for a callable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">_topic</td><td>Service name. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_callback</td><td>Copyable callback with signature void(const MessageT &amp;) to receive a request, or bool(MessageT &amp;) to fill a mutable reply and return true on success. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_options</td><td>Advertise options. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the service was successfully advertised. </dd></dl>
+
+</div>
+</div>
+<a id="aeb15ca83d7ffdd1adf746162d0ee44e6" name="aeb15ca83d7ffdd1adf746162d0ee44e6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb15ca83d7ffdd1adf746162d0ee44e6">&#9670;&#160;</a></span>Advertise() <span class="overload">[9/14]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RequestT , typename ReplyT , typename F , detail::EnableServiceCallback&lt; F, bool, const RequestT &amp;, ReplyT &amp; &gt;  = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Advertise </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;&#160;</td>
+          <td class="paramname"><em>_topic</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramname"><em>_callback</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const <a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a> &amp;&#160;</td>
+          <td class="paramname"><em>_options</em> = <code><a class="el" href="classgz_1_1transport_1_1AdvertiseServiceOptions.html">AdvertiseServiceOptions</a>()</code>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Advertise a service with a request and a reply. Specify RequestT and ReplyT explicitly for a callable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">_topic</td><td>Service name. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_callback</td><td>Copyable service callback with signature bool(const RequestT &amp;, ReplyT &amp;). It fills the reply and returns true on success. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_options</td><td>Advertise options. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the service was successfully advertised. </dd></dl>
+
+</div>
+</div>
 <a id="a4ee8732f7ae481ecc4fc5a13757b9ae4" name="a4ee8732f7ae481ecc4fc5a13757b9ae4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4ee8732f7ae481ecc4fc5a13757b9ae4">&#9670;&#160;</a></span>Advertise() <span class="overload">[7/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4ee8732f7ae481ecc4fc5a13757b9ae4">&#9670;&#160;</a></span>Advertise() <span class="overload">[10/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -853,7 +1007,7 @@ template&lt;typename RequestT , typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="a04d6c8e855cfdfe972e6399cc4e3a767" name="a04d6c8e855cfdfe972e6399cc4e3a767"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a04d6c8e855cfdfe972e6399cc4e3a767">&#9670;&#160;</a></span>Advertise() <span class="overload">[8/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a04d6c8e855cfdfe972e6399cc4e3a767">&#9670;&#160;</a></span>Advertise() <span class="overload">[11/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -905,7 +1059,7 @@ template&lt;typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="a6991f124fa7eaecf4966ad67f13aedca" name="a6991f124fa7eaecf4966ad67f13aedca"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6991f124fa7eaecf4966ad67f13aedca">&#9670;&#160;</a></span>Advertise() <span class="overload">[9/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6991f124fa7eaecf4966ad67f13aedca">&#9670;&#160;</a></span>Advertise() <span class="overload">[12/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -956,7 +1110,7 @@ template&lt;typename RequestT &gt; </div>
 </div>
 </div>
 <a id="a5b99b189689b2a246e56c017444a0c1e" name="a5b99b189689b2a246e56c017444a0c1e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5b99b189689b2a246e56c017444a0c1e">&#9670;&#160;</a></span>Advertise() <span class="overload">[10/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5b99b189689b2a246e56c017444a0c1e">&#9670;&#160;</a></span>Advertise() <span class="overload">[13/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1007,7 +1161,7 @@ template&lt;typename RequestT &gt; </div>
 </div>
 </div>
 <a id="acabcd877db90118d5c656467f51ded9c" name="acabcd877db90118d5c656467f51ded9c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acabcd877db90118d5c656467f51ded9c">&#9670;&#160;</a></span>Advertise() <span class="overload">[11/11]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acabcd877db90118d5c656467f51ded9c">&#9670;&#160;</a></span>Advertise() <span class="overload">[14/14]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1271,7 +1425,7 @@ template&lt;typename ... Args&gt; </div>
 </div>
 </div>
 <a id="aeb8d70e767224e30c3a37bb84de8a272" name="aeb8d70e767224e30c3a37bb84de8a272"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeb8d70e767224e30c3a37bb84de8a272">&#9670;&#160;</a></span>Request() <span class="overload">[1/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb8d70e767224e30c3a37bb84de8a272">&#9670;&#160;</a></span>Request() <span class="overload">[1/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1311,7 +1465,7 @@ template&lt;typename RequestT &gt; </div>
 </div>
 </div>
 <a id="a24cad71cc4fa66f1ce67ea55b9fcd47c" name="a24cad71cc4fa66f1ce67ea55b9fcd47c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a24cad71cc4fa66f1ce67ea55b9fcd47c">&#9670;&#160;</a></span>Request() <span class="overload">[2/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a24cad71cc4fa66f1ce67ea55b9fcd47c">&#9670;&#160;</a></span>Request() <span class="overload">[2/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1371,8 +1525,55 @@ template&lt;typename RequestT , typename ReplyT &gt; </div>
 
 </div>
 </div>
+<a id="a58e67bf571335010e443bbd935fac5db" name="a58e67bf571335010e443bbd935fac5db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a58e67bf571335010e443bbd935fac5db">&#9670;&#160;</a></span>Request() <span class="overload">[3/11]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename RequestT , typename ReplyT , typename F , detail::EnableCallbackAdapter&lt; F, detail::ResponseCallback&lt; ReplyT &gt; &gt;  = 0, detail::EnableServiceCallback&lt; F, void, const ReplyT &amp;, bool &gt;  = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Request </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;&#160;</td>
+          <td class="paramname"><em>_topic</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const RequestT &amp;&#160;</td>
+          <td class="paramname"><em>_request</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramname"><em>_callback</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Request a service asynchronously with a response callback. Specify RequestT and ReplyT explicitly for a callable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">_topic</td><td>Service name. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_request</td><td>Protobuf message containing the request. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_callback</td><td>Copyable response callback with signature void(const ReplyT &amp;, bool). The bool indicates service success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the service call was successfully requested. </dd></dl>
+
+</div>
+</div>
 <a id="a1fd711627ccbe1805ff65573670caddc" name="a1fd711627ccbe1805ff65573670caddc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1fd711627ccbe1805ff65573670caddc">&#9670;&#160;</a></span>Request() <span class="overload">[3/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fd711627ccbe1805ff65573670caddc">&#9670;&#160;</a></span>Request() <span class="overload">[4/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1423,7 +1624,7 @@ template&lt;typename RequestT , typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="a027934cd5ed4802842fba02ea5cd6847" name="a027934cd5ed4802842fba02ea5cd6847"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a027934cd5ed4802842fba02ea5cd6847">&#9670;&#160;</a></span>Request() <span class="overload">[4/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a027934cd5ed4802842fba02ea5cd6847">&#9670;&#160;</a></span>Request() <span class="overload">[5/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1474,7 +1675,7 @@ template&lt;typename RequestT , typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="acc6dc45b18f6c9198fe448a281910941" name="acc6dc45b18f6c9198fe448a281910941"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc6dc45b18f6c9198fe448a281910941">&#9670;&#160;</a></span>Request() <span class="overload">[5/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acc6dc45b18f6c9198fe448a281910941">&#9670;&#160;</a></span>Request() <span class="overload">[6/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1532,7 +1733,7 @@ template&lt;typename ClassT , typename RequestT , typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="a1e37eb77cdb5c047b63216e385af1648" name="a1e37eb77cdb5c047b63216e385af1648"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e37eb77cdb5c047b63216e385af1648">&#9670;&#160;</a></span>Request() <span class="overload">[6/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e37eb77cdb5c047b63216e385af1648">&#9670;&#160;</a></span>Request() <span class="overload">[7/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1585,8 +1786,48 @@ template&lt;typename ReplyT &gt; </div>
 
 </div>
 </div>
+<a id="af3979df47b492e07a26f109fa0cac815" name="af3979df47b492e07a26f109fa0cac815"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af3979df47b492e07a26f109fa0cac815">&#9670;&#160;</a></span>Request() <span class="overload">[8/11]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+<div class="memtemplate">
+template&lt;typename ReplyT , typename F , detail::EnableCallbackAdapter&lt; F, detail::ResponseCallback&lt; ReplyT &gt; &gt;  = 0, detail::EnableServiceCallback&lt; F, void, const ReplyT &amp;, bool &gt;  = 0&gt; </div>
+      <table class="memname">
+        <tr>
+          <td class="memname">bool Request </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="elRef" href="http://en.cppreference.com/w/cpp/string/basic_string.html">std::string</a> &amp;&#160;</td>
+          <td class="paramname"><em>_topic</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">F &amp;&amp;&#160;</td>
+          <td class="paramname"><em>_callback</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Request a service asynchronously without input. Specify ReplyT explicitly for a callable. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramdir">[in]</td><td class="paramname">_topic</td><td>Service name. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_callback</td><td>Copyable response callback with signature void(const ReplyT &amp;, bool). The bool indicates service success. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>True if the service call was successfully requested. </dd></dl>
+
+</div>
+</div>
 <a id="a32204036b75e84f5c495f77bb932c0fa" name="a32204036b75e84f5c495f77bb932c0fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32204036b75e84f5c495f77bb932c0fa">&#9670;&#160;</a></span>Request() <span class="overload">[7/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a32204036b75e84f5c495f77bb932c0fa">&#9670;&#160;</a></span>Request() <span class="overload">[9/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1630,7 +1871,7 @@ template&lt;typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="aa966e7726f4580b42a6247191a7720f2" name="aa966e7726f4580b42a6247191a7720f2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa966e7726f4580b42a6247191a7720f2">&#9670;&#160;</a></span>Request() <span class="overload">[8/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa966e7726f4580b42a6247191a7720f2">&#9670;&#160;</a></span>Request() <span class="overload">[10/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1674,7 +1915,7 @@ template&lt;typename ReplyT &gt; </div>
 </div>
 </div>
 <a id="a79a12465c02a425b350f39c7fdc79f55" name="a79a12465c02a425b350f39c7fdc79f55"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a79a12465c02a425b350f39c7fdc79f55">&#9670;&#160;</a></span>Request() <span class="overload">[9/9]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a79a12465c02a425b350f39c7fdc79f55">&#9670;&#160;</a></span>Request() <span class="overload">[11/11]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -2110,10 +2351,10 @@ template&lt;typename ... Args&gt; </div>
       </table>
 </div><div class="memdoc">
 
-<p>Get the current statistics for a topic. <a class="el" href="classgz_1_1transport_1_1Statistics.html" title="Computes the rolling average, min, max, and standard deviation for a set of samples.">Statistics</a> must have been enabled using the EnableStatistics function, otherwise the return value will be std::nullopt. </p>
+<p>Get the current statistics for a topic. <a class="el" href="classgz_1_1transport_1_1Statistics.html" title="Computes the rolling average, min, max, and standard deviation for a set of samples.">Statistics</a> must have been enabled using the EnableStatistics function, otherwise the return value will be <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/declval.html">std::nullopt</a>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramdir">[in]</td><td class="paramname">_topic</td><td>The name of the topic to get statistics for. return A <a class="el" href="classgz_1_1transport_1_1TopicStatistics.html" title="Encapsulates statistics for a single topic. The set of statistics include:">TopicStatistics</a> class, or std::nullopt if statistics were not enabled. </td></tr>
+    <tr><td class="paramdir">[in]</td><td class="paramname">_topic</td><td>The name of the topic to get statistics for. return A <a class="el" href="classgz_1_1transport_1_1TopicStatistics.html" title="Encapsulates statistics for a single topic. The set of statistics include:">TopicStatistics</a> class, or <a class="elRef" href="http://en.cppreference.com/w/cpp/utility/declval.html">std::nullopt</a> if statistics were not enabled. </td></tr>
   </table>
   </dd>
 </dl>
