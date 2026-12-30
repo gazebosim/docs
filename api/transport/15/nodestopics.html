@@ -209,6 +209,15 @@ Partition and namespaces</h2>
 <tr class="markdownTableRowEven">
 <td class="markdownTableBodyCenter">~myns   </td><td class="markdownTableBodyCenter">topicA   </td><td class="markdownTableBodyCenter"></td><td class="markdownTableBodyCenter">Invalid   </td><td class="markdownTableBodyCenter">Symbol <code>~</code> not allowed   </td></tr>
 </table>
+<h2><a class="anchor" id="measuring-topic-frequency"></a>
+Measuring topic frequency</h2>
+<p>To measure how often messages arrive at a subscriber, run</p>
+<div class="fragment"><div class="line">gz topic -f -t /image</div>
+</div><!-- fragment --><p>The default time source is <code>arrival</code>. For messages with a stamped <code>gz.msgs.Header</code>, you can instead measure the time between successive <code>header.stamp</code> values in the messages you receive.</p>
+<div class="fragment"><div class="line">gz topic -f -t /image --time-source header</div>
+</div><!-- fragment --><p>For example, a camera that stamps images at 30 Hz in simulation time can deliver about 15 images per wall-clock second when the simulation runs at half speed. Header time reports 30 Hz if the subscriber receives every image. The publisher chooses the clock used for the stamps.</p>
+<p>Both measurements use only the messages that reach the subscriber. For example, if every other image is dropped, the gaps between the stamps double. The rate alone cannot tell you where the images were lost.</p>
+<p>Use header time with a single, consistently stamped stream. Missing or invalid stamps and backwards time jumps restart the measurement window. Repeated stamps are skipped. A stamp of zero is valid, including after a simulation reset. The command warns once per issue and waits for ten positive intervals without switching clocks. Message types without a <code>gz.msgs.Header</code> header can only be measured by arrival time. </p>
 </div></div><!-- contents -->
 </div><!-- PageDoc -->
       </div>
